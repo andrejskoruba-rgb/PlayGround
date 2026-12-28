@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101a18" />
+  <title>Stillwater — Carp Fishing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.163.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.163.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Stillwater home"><span class="brand-mark">S<span></span></span><span>STILLWATER<small>ANGLING CLUB</small></span></a>
+      <div class="session-meta"><span class="live-dot"></span><span>SESSION 01</span><i></i><span id="clock">05:42</span><i></i><span>WILLOWMERE LAKE</span></div>
+      <div class="top-actions"><button class="icon-btn" id="soundBtn" aria-label="Toggle sound">♫</button><button class="icon-btn" id="helpBtn" aria-label="How to play">?</button><div class="avatar">JM</div></div>
+    </header>
+    <section class="game-layout">
+      <div class="scene-wrap">
+        <div id="scene" aria-label="3D fishing lake scene"></div>
+        <div class="scene-vignette"></div>
+        <div class="scene-topline"><div class="location-pill"><span class="pin">⌖</span> NORTH BANK <span class="pill-divider"></span><span class="mono">SWIM 04</span></div><div class="weather-pill"><span class="sun-icon">☼</span> 16°C <span class="weather-divider"></span> LIGHT BREEZE <span class="wind">↗</span></div></div>
+        <div class="scene-caption"><span class="caption-kicker">YOUR SWIM</span><span class="caption-title">The Willow Margin</span><span class="caption-sub">A quiet corner, alive beneath the surface.</span></div>
+        <div class="distance-marker"><span class="distance-line"></span><span id="castDistance">34<span>m</span></span><small>CAST RANGE</small></div>
+        <div class="bite-toast" id="biteToast"><span class="toast-wave">〰</span><span><b>TAKE ON THE LINE</b><small>Your rod tip is moving...</small></span><span class="toast-key">SPACE</span></div>
+        <div class="catch-flash" id="catchFlash"><span>✦</span> FISH ON THE BANK!</div>
+        <div class="scene-controls"><span><kbd>DRAG</kbd> LOOK AROUND</span><span><kbd>SCROLL</kbd> ZOOM</span><button id="viewBtn">↗ <span>RESET VIEW</span></button></div>
+        <div class="rod-tip-indicator" id="rodTip"><span class="tip-pulse"></span><span>ROD TIP</span></div>
+        <div class="cast-aim" id="castAim"><span>◎</span><small>CAST LANDING</small></div>
+      </div>
+      <aside class="side-panel">
+        <section class="panel-block session-block">
+          <div class="section-label"><span>ANGLER'S LOG</span><span class="live-label">● LIVE</span></div>
+          <div class="angler-row"><div><div class="angler-name">Jack Mercer</div><div class="angler-caption">CARP SPECIALIST <span>·</span> LEVEL 08</div></div><div class="rank-badge">08</div></div>
+          <div class="session-stats"><div><strong id="catchCount">00</strong><small>CAUGHT</small></div><div><strong id="totalWeight">0.0<span>kg</span></strong><small>TOTAL WEIGHT</small></div><div><strong id="sessionTime">00:00</strong><small>ON THE BANK</small></div></div>
+          <div class="xp-row"><span>SESSION XP</span><span><b id="xpValue">120</b> / 500</span></div><div class="xp-track"><span id="xpBar"></span></div>
+        </section>
+        <section class="panel-block setup-block">
+          <div class="section-label"><span>YOUR SETUP</span><button class="text-button" id="tackleBtn">EDIT TACKLE <span>↗</span></button></div>
+          <div class="rod-card">
+            <div class="rod-thumbnail"><span class="rod-graphic"></span><span class="reel-graphic"></span></div>
+            <div class="rod-details"><strong>Fox Horizon X5</strong><small>12' · 3.25lb TEST CURVE</small><div class="gear-tags"><span>CARBON</span><span>SPOD ROD</span></div></div><span class="equipped-check">✓</span>
+          </div>
+          <div class="tackle-grid">
+            <div class="tackle-item"><span class="tackle-icon reel-icon">◉</span><div><small>REEL</small><b>Shimano Ultegra</b></div></div>
+            <div class="tackle-item"><span class="tackle-icon line-icon">⌁</span><div><small>MAIN LINE</small><b>15lb Fluorocarbon</b></div></div>
+            <div class="tackle-item"><span class="tackle-icon rig-icon">⌘</span><div><small>RIG</small><b>Hair Rig · Size 6</b></div></div>
+            <div class="tackle-item"><span class="tackle-icon bait-icon">●</span><div><small>BAIT</small><b id="baitName">Scopex Boilie</b></div></div>
+          </div>
+        </section>
+        <section class="panel-block bite-block">
+          <div class="bite-head"><div class="section-label">BITE INDICATOR</div><span class="bite-status" id="biteStatus">READY</span></div>
+          <div class="alarm-row"><div class="alarm-icon"><span class="alarm-light"></span>⌁</div><div class="alarm-copy"><strong id="alarmTitle">Waiting for a bite</strong><small id="alarmSub">Your lines are in the water.</small></div><div class="signal-bars" id="signalBars"><i></i><i></i><i></i><i></i></div></div>
+          <div class="bite-meter"><span id="biteMeter"></span></div>
+          <div class="bite-foot"><span>LINE TENSION</span><span id="tensionText">SLACK</span></div>
+        </section>
+        <button class="cast-button" id="castBtn"><span class="cast-icon">↗</span><span class="cast-button-text"><b>CAST YOUR LINE</b><small>Place a rig into the margin</small></span><span class="cast-shortcut">SPACE</span></button>
+      </aside>
+    </section>
+    <footer class="bottom-bar">
+      <div class="quick-inventory"><span class="footer-label">QUICK KIT</span><button class="kit-slot active" data-kit="rod" title="Fishing rod"><span>🎣</span><small>ROD</small><em>1</em></button><button class="kit-slot" data-kit="net" title="Landing net"><span>◉</span><small>LANDING NET</small><em>2</em></button><button class="kit-slot" data-kit="mat" title="Unhooking mat"><span>▤</span><small>UNHOOKING MAT</small><em>3</em></button><button class="kit-slot" data-kit="bait" title="Bait"><span>●</span><small>BAIT</small><em>4</em></button></div>
+      <div class="bottom-right"><div class="tip-box"><span class="tip-star">✳</span><span><b>ANGLER'S TIP</b><small id="tipText">Carp patrol the margins at first light. Try casting near the lily pads.</small></span></div><div class="water-temp"><span>WATER TEMP.</span><b>14.2°<small>C</small></b></div></div>
+    </footer>
+  </main>
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><section class="modal" id="modal"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></section></div>
+  <div class="toast-message" id="toastMessage"></div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
